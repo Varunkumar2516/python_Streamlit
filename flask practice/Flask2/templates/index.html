@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Jinja Example</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></style>
+<script src="{{ url_for('static',filename='script.js') }}"></script></head>
+<body>
+
+    <h2>Hello, {{ name }}!</h2>
+
+    {% if age >= 18 %}
+        <p>You are an adult.</p>
+    {% else %}
+        <p>You are a minor.</p>
+    {% endif %}
+
+    <h3>Fruits List:</h3>
+    <ul>
+        {% for fruit in fruits %}
+            <li>{{ loop.index }}. {{ fruit }}</li>
+        {% endfor %}
+    </ul>
+
+    <button onclick="showMsg()">Click Me</button>
+</body>
+</html>
